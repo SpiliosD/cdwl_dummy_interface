@@ -1,0 +1,85 @@
+{
+  "plan_id": "vad_360",
+  "name": "360° VAD Scan",
+  "scan_mode": "VAD",
+  "steps": [
+    {
+      "azimuth": 0.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_000"
+    },
+    {
+      "azimuth": 30.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_030"
+    },
+    {
+      "azimuth": 60.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_060"
+    },
+    {
+      "azimuth": 90.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_090"
+    },
+    {
+      "azimuth": 120.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_120"
+    },
+    {
+      "azimuth": 150.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_150"
+    },
+    {
+      "azimuth": 180.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_180"
+    },
+    {
+      "azimuth": 210.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_210"
+    },
+    {
+      "azimuth": 240.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_240"
+    },
+    {
+      "azimuth": 270.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_270"
+    },
+    {
+      "azimuth": 300.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_300"
+    },
+    {
+      "azimuth": 330.0,
+      "elevation": 75.0,
+      "dwell_time": 2.0,
+      "step_id": "az_330"
+    }
+  ],
+  "repeat": true,
+  "num_repeats": 1,
+  "metadata": {
+    "description": "360° VAD scan at 75° elevation with 12 azimuth points"
+  }
+}
+

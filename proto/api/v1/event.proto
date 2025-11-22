@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+import "api/v1/common.proto";
+
+// Event Service
+
+service EventService {
+  rpc StreamEvents(StreamEventsRequest) returns (stream Event);
+  rpc GetEventHistory(GetEventHistoryRequest) returns (GetEventHistoryResponse);
+}
+
+message StreamEventsRequest {
+  repeated EventType filter_types = 1;  // Empty = all types
+  string run_id = 2;  // Empty for live events
+}
+
+message GetEventHistoryRequest {
+  Timestamp start_time = 1;
+  Timestamp end_time = 2;
+  repeated EventType filter_types = 3;
+  int32 limit = 4;
+  string offset = 5;
+}
+
+message GetEventHistoryResponse {
+  repeated Event events = 1;
+  string next_offset = 2;
+}
+
+message Event {
+  string event_id = 1;
+  EventType type = 2;
+  Timestamp timestamp = 3;
+  string component = 4;
+  string message = 5;
+  map<string, string> metadata = 6;
+  Severity severity = 7;
+}
+
+enum EventType {
+  EVENT_TYPE_UNSPECIFIED = 0;
+  EVENT_TYPE_STATE_CHANGE = 1;
+  EVENT_TYPE_ALARM = 2;
+  EVENT_TYPE_SCAN = 3;
+  EVENT_TYPE_RUN = 4;
+  EVENT_TYPE_FAULT = 5;
+  EVENT_TYPE_DIAGNOSTIC = 6;
+}
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  SEVERITY_INFO = 1;
+  SEVERITY_WARNING = 2;
+  SEVERITY_ERROR = 3;
+  SEVERITY_CRITICAL = 4;
+}
+

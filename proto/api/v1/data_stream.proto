@@ -1,0 +1,111 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+import "api/v1/common.proto";
+
+// Data Stream Service
+
+service DataStreamService {
+  rpc StreamLOSVelocity(StreamLOSVelocityRequest) returns (stream LOSVelocityFrame);
+  rpc StreamWindProfile(StreamWindProfileRequest) returns (stream WindProfileFrame);
+  rpc StreamWindField(StreamWindFieldRequest) returns (stream WindFieldFrame);
+  rpc StreamRawIQ(StreamRawIQRequest) returns (stream RawIQFrame);
+}
+
+message StreamLOSVelocityRequest {
+  string run_id = 1;  // Empty for live stream
+  int32 decimation = 2;  // Downsample factor (1 = no decimation)
+  repeated string filter_gates = 3;  // Gate IDs to include (empty = all)
+}
+
+message StreamWindProfileRequest {
+  string run_id = 1;
+  int32 decimation = 2;
+}
+
+message StreamWindFieldRequest {
+  string run_id = 1;
+  int32 decimation = 2;
+}
+
+message StreamRawIQRequest {
+  string run_id = 1;
+  int32 decimation = 2;
+  repeated string filter_gates = 3;
+}
+
+message LOSVelocityFrame {
+  string frame_id = 1;
+  Timestamp timestamp = 2;
+  Coordinate pointing = 3;
+  repeated LOSVelocityProduct products = 4;
+  Provenance provenance = 5;
+}
+
+message LOSVelocityProduct {
+  string gate_id = 1;
+  double range = 2;
+  double los_velocity = 3;  // m/s
+  double snr = 4;
+  double backscatter = 5;
+  Uncertainty uncertainty = 6;
+  QCMask qc_mask = 7;
+  repeated double spectrum = 8;  // Optional spectral data
+  repeated double frequencies = 9;  // Hz
+}
+
+message WindProfileFrame {
+  string frame_id = 1;
+  Timestamp timestamp = 2;
+  repeated WindProfileProduct products = 3;
+  Provenance provenance = 4;
+}
+
+message WindProfileProduct {
+  double altitude = 1;  // m AGL
+  double u = 2;  // m/s, eastward
+  double v = 3;  // m/s, northward
+  double w = 4;  // m/s, upward
+  double speed = 5;  // m/s
+  double direction = 6;  // degrees, meteorological convention
+  Uncertainty uncertainty = 7;
+  QCMask qc_mask = 8;
+  int32 num_beams = 9;  // Number of beams used in retrieval
+}
+
+message WindFieldFrame {
+  string frame_id = 1;
+  Timestamp timestamp = 2;
+  string scan_mode = 3;  // "PPI", "RHI", "VOLUMETRIC", etc.
+  repeated WindFieldProduct products = 4;
+  Provenance provenance = 5;
+}
+
+message WindFieldProduct {
+  ENUCoordinate position = 1;
+  double u = 2;
+  double v = 3;
+  double w = 4;
+  double speed = 5;
+  double direction = 6;
+  Uncertainty uncertainty = 7;
+  QCMask qc_mask = 8;
+}
+
+message RawIQFrame {
+  string frame_id = 1;
+  Timestamp timestamp = 2;
+  Coordinate pointing = 3;
+  repeated RawIQProduct products = 4;
+  Provenance provenance = 5;
+}
+
+message RawIQProduct {
+  string gate_id = 1;
+  double range = 2;
+  repeated float i_samples = 3;  // In-phase samples
+  repeated float q_samples = 4;  // Quadrature samples
+  double sampling_rate = 5;  // Hz
+}
+

@@ -1,0 +1,5 @@
+# Git submodules for external dependencies
+# To use Licel repository as a submodule:
+# git submodule add https://github.com/Licel-GmbH/Licel_TCPIP_Python.git external/Licel_TCPIP_Python
+# git submodule update --init --recursive
+

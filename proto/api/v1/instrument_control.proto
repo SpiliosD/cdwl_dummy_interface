@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+import "api/v1/common.proto";
+
+// Instrument Control Service
+
+service InstrumentControlService {
+  rpc GetState(GetStateRequest) returns (GetStateResponse);
+  rpc TransitionState(TransitionStateRequest) returns (TransitionStateResponse);
+  rpc GetStatus(GetStatusRequest) returns (GetStatusResponse);
+  rpc ResetFault(ResetFaultRequest) returns (ResetFaultResponse);
+  rpc EmergencyStop(EmergencyStopRequest) returns (EmergencyStopResponse);
+}
+
+message GetStateRequest {}
+
+message GetStateResponse {
+  InstrumentState state = 1;
+  string state_message = 2;
+  Timestamp timestamp = 3;
+}
+
+message TransitionStateRequest {
+  InstrumentState target_state = 1;
+}
+
+message TransitionStateResponse {
+  bool success = 1;
+  InstrumentState new_state = 2;
+  string message = 3;
+}
+
+message GetStatusRequest {}
+
+message GetStatusResponse {
+  InstrumentState state = 1;
+  map<string, string> driver_status = 2;  // Driver name -> status JSON
+  repeated Fault faults = 3;
+  Timestamp timestamp = 4;
+}
+
+message Fault {
+  string component = 1;
+  FaultLevel level = 2;
+  string message = 3;
+  Timestamp timestamp = 4;
+}
+
+message ResetFaultRequest {
+  string component = 1;
+}
+
+message ResetFaultResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message EmergencyStopRequest {}
+
+message EmergencyStopResponse {
+  bool success = 1;
+  InstrumentState state = 2;
+}
+

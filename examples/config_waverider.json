@@ -1,0 +1,80 @@
+{
+  "instrument": {
+    "name": "CDWL-001",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "altitude": 10.0
+    }
+  },
+  "drivers": {
+    "laser": {
+      "port": "/dev/ttyUSB0",
+      "baudrate": 9600,
+      "timeout": 1.0,
+      "heartbeat_interval": 5.0
+    },
+    "periscope": {
+      "port": "/dev/ttyUSB1",
+      "baudrate": 9600,
+      "timeout": 1.0,
+      "settle_threshold": 0.1,
+      "settle_time": 0.5
+    },
+    "daq": {
+      "ip_address": "192.168.1.100",
+      "port": 50000,
+      "device": "TR40-160",
+      "sample_rate": 250000000,
+      "num_channels": 2,
+      "buffer_size": 1048576,
+      "fft_size": 1024,
+      "range_bins": 1000
+    },
+    "timing": {
+      "prf": 10000,
+      "pps_enabled": true
+    }
+  },
+  "acquisition": {
+    "frame_duration": 1.0,
+    "range_gate_size": 30.0,
+    "max_range": 12000.0
+  },
+  "processing": {
+    "iq_calibration": {
+      "phase_correction": [0.0],
+      "amplitude_correction": [1.0, 1.0]
+    },
+    "fft": {
+      "window": "hann",
+      "zero_padding": 1
+    },
+    "doppler_estimator": {
+      "method": "spectral_mean",
+      "wavelength": 1.5e-6
+    },
+    "snr_estimator": {
+      "noise_percentile": 10.0
+    },
+    "qc_mask": {
+      "min_snr_db": 3.0,
+      "min_backscatter": 0.0,
+      "max_velocity": 100.0
+    }
+  },
+  "retrieval": {
+    "coordinate_transform": {
+      "azimuth_offset": 0.0,
+      "elevation_offset": 0.0,
+      "platform_heading": 0.0,
+      "platform_pitch": 0.0,
+      "platform_roll": 0.0
+    }
+  },
+  "storage": {
+    "storage_path": "data",
+    "format": "zarr"
+  }
+}
+

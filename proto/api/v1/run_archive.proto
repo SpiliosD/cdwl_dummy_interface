@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+import "api/v1/common.proto";
+
+// Run Archive Service
+
+service RunArchiveService {
+  rpc ListRuns(ListRunsRequest) returns (ListRunsResponse);
+  rpc GetRun(GetRunRequest) returns (GetRunResponse);
+  rpc CreateRun(CreateRunRequest) returns (CreateRunResponse);
+  rpc StopRun(StopRunRequest) returns (StopRunResponse);
+  rpc GetRunMetadata(GetRunMetadataRequest) returns (GetRunMetadataResponse);
+}
+
+message ListRunsRequest {
+  int32 limit = 1;
+  string offset = 2;
+  Timestamp start_time = 3;
+  Timestamp end_time = 4;
+}
+
+message ListRunsResponse {
+  repeated RunSummary runs = 1;
+  string next_offset = 2;
+}
+
+message GetRunRequest {
+  string run_id = 1;
+}
+
+message GetRunResponse {
+  Run run = 1;
+}
+
+message CreateRunRequest {
+  string scan_plan_id = 1;
+  string description = 2;
+  map<string, string> metadata = 3;
+}
+
+message CreateRunResponse {
+  string run_id = 1;
+  Timestamp start_time = 2;
+}
+
+message StopRunRequest {
+  string run_id = 1;
+}
+
+message StopRunResponse {
+  bool success = 1;
+  Timestamp end_time = 2;
+}
+
+message GetRunMetadataRequest {
+  string run_id = 1;
+}
+
+message GetRunMetadataResponse {
+  RunMetadata metadata = 1;
+}
+
+message Run {
+  string run_id = 1;
+  Timestamp start_time = 2;
+  Timestamp end_time = 3;
+  string status = 4;  // "RUNNING", "COMPLETED", "ABORTED", "ERROR"
+  string scan_plan_id = 5;
+  string config_snapshot_id = 6;
+  string calibration_snapshot_id = 7;
+  string description = 8;
+  map<string, string> metadata = 9;
+}
+
+message RunSummary {
+  string run_id = 1;
+  Timestamp start_time = 2;
+  Timestamp end_time = 3;
+  string status = 4;
+  string description = 5;
+}
+
+message RunMetadata {
+  string run_id = 1;
+  ConfigSnapshot config = 2;
+  CalibrationSnapshot calibration = 3;
+  ScanPlanSnapshot scan_plan = 4;
+  repeated string data_product_ids = 5;
+  Provenance provenance = 6;
+}
+
+message ConfigSnapshot {
+  string config_id = 1;
+  Timestamp created_at = 2;
+  string config_json = 3;  // JSON-encoded configuration
+  string hash = 4;
+}
+
+message CalibrationSnapshot {
+  string calibration_id = 1;
+  Timestamp created_at = 2;
+  string calibration_json = 3;
+  string hash = 4;
+}
+
+message ScanPlanSnapshot {
+  string scan_plan_id = 1;
+  Timestamp created_at = 2;
+  string scan_plan_json = 3;
+  string hash = 4;
+}
+

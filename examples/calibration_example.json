@@ -1,0 +1,19 @@
+{
+  "calibration_id": "cal_20240101_001",
+  "created_at": "2024-01-01T00:00:00Z",
+  "valid_from": "2024-01-01T00:00:00Z",
+  "valid_to": "2024-12-31T23:59:59Z",
+  "active": true,
+  "azimuth_offset": 0.5,
+  "elevation_offset": -0.2,
+  "iq_phase_correction": [0.1],
+  "iq_amplitude_correction": [0.98, 1.02],
+  "range_offset": 0.0,
+  "range_correction": [],
+  "parameters": {
+    "calibration_method": "manual",
+    "calibrated_by": "operator",
+    "notes": "Initial calibration"
+  }
+}
+

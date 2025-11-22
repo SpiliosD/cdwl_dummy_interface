@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+// Common types and enums used across all services
+
+enum InstrumentState {
+  INSTRUMENT_STATE_UNSPECIFIED = 0;
+  INSTRUMENT_STATE_OFF = 1;
+  INSTRUMENT_STATE_WARMUP = 2;
+  INSTRUMENT_STATE_READY = 3;
+  INSTRUMENT_STATE_RUNNING = 4;
+  INSTRUMENT_STATE_FAULT = 5;
+  INSTRUMENT_STATE_SAFE = 6;  // Hard override state
+}
+
+enum FaultLevel {
+  FAULT_LEVEL_UNSPECIFIED = 0;
+  FAULT_LEVEL_INFO = 1;
+  FAULT_LEVEL_WARNING = 2;
+  FAULT_LEVEL_RECOVERABLE_FAULT = 3;
+  FAULT_LEVEL_CRITICAL_FAULT = 4;
+}
+
+message Timestamp {
+  int64 seconds = 1;
+  int32 nanos = 2;
+}
+
+message Provenance {
+  string config_hash = 1;
+  string calibration_hash = 2;
+  string operator_hash = 3;
+  string retrieval_hash = 4;
+  string software_version = 5;
+  Timestamp timestamp = 6;
+}
+
+message QCMask {
+  repeated bool flags = 1;  // Per-gate or per-sample QC flags
+  string reason = 2;  // Human-readable reason for QC failure
+}
+
+message Uncertainty {
+  double value = 1;
+  double confidence_interval_95 = 2;
+  repeated double covariance_matrix = 3;  // Flattened covariance matrix
+}
+
+message Coordinate {
+  double azimuth = 1;  // Degrees, 0-360
+  double elevation = 2;  // Degrees, -90 to 90
+  double range = 3;  // Meters
+}
+
+message ENUCoordinate {
+  double east = 1;  // Meters
+  double north = 2;  // Meters
+  double up = 3;  // Meters
+}
+

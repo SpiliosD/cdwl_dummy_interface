@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package cdwl.api.v1;
+
+import "api/v1/common.proto";
+
+// Calibration Service
+
+service CalibrationService {
+  rpc GetCalibration(GetCalibrationRequest) returns (GetCalibrationResponse);
+  rpc SetCalibration(SetCalibrationRequest) returns (SetCalibrationResponse);
+  rpc ListCalibrations(ListCalibrationsRequest) returns (ListCalibrationsResponse);
+}
+
+message GetCalibrationRequest {
+  string calibration_id = 1;  // Empty for active calibration
+}
+
+message GetCalibrationResponse {
+  Calibration calibration = 1;
+}
+
+message SetCalibrationRequest {
+  Calibration calibration = 1;
+  bool activate = 2;  // Immediately activate this calibration
+}
+
+message SetCalibrationResponse {
+  bool success = 1;
+  string calibration_id = 2;
+  string message = 3;
+}
+
+message ListCalibrationsRequest {
+  int32 limit = 1;
+  string offset = 2;
+}
+
+message ListCalibrationsResponse {
+  repeated CalibrationSummary calibrations = 1;
+  string next_offset = 2;
+}
+
+message Calibration {
+  string calibration_id = 1;
+  Timestamp created_at = 2;
+  Timestamp valid_from = 3;
+  Timestamp valid_to = 4;
+  bool active = 5;
+  
+  // Boresight calibration
+  double azimuth_offset = 10;
+  double elevation_offset = 11;
+  
+  // IQ calibration
+  repeated double iq_phase_correction = 20;
+  repeated double iq_amplitude_correction = 21;
+  
+  // Range calibration
+  double range_offset = 30;
+  repeated double range_correction = 31;
+  
+  // Other calibration parameters
+  map<string, string> parameters = 100;
+}
+
+message CalibrationSummary {
+  string calibration_id = 1;
+  Timestamp created_at = 2;
+  bool active = 3;
+}
+

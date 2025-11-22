@@ -1,0 +1,37 @@
+{
+  "plan_id": "dbs_4beam",
+  "name": "4-Beam DBS Scan",
+  "scan_mode": "DBS",
+  "steps": [
+    {
+      "azimuth": 0.0,
+      "elevation": 60.0,
+      "dwell_time": 10.0,
+      "step_id": "north"
+    },
+    {
+      "azimuth": 90.0,
+      "elevation": 60.0,
+      "dwell_time": 10.0,
+      "step_id": "east"
+    },
+    {
+      "azimuth": 180.0,
+      "elevation": 60.0,
+      "dwell_time": 10.0,
+      "step_id": "south"
+    },
+    {
+      "azimuth": 270.0,
+      "elevation": 60.0,
+      "dwell_time": 10.0,
+      "step_id": "west"
+    }
+  ],
+  "repeat": true,
+  "num_repeats": 1,
+  "metadata": {
+    "description": "Standard 4-beam DBS scan at 60° elevation"
+  }
+}
+
